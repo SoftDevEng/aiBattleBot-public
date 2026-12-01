@@ -1,0 +1,14 @@
+# A tank with a long-reach hammer.
+name: Hammerhead
+chassis: heavy
+drive: tracks
+weapon: hammer
+colors:
+  primary: "#2f6fd3"
+  secondary: "#d9dde3"
+cosmetics:
+  - part: fin
+    color: "#1d4a8f"
+    size: 1.4
+  - part: teeth
+  - part: eyes

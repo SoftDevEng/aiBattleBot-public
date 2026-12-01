@@ -1,0 +1,16 @@
+# A heavy rammer that charges like a bull.
+name: Bull Rush
+chassis: heavy
+drive: tracks
+weapon: ram
+colors:
+  primary: "#7a2e1f"
+  secondary: "#d9a441"
+cosmetics:
+  - part: horns
+    color: "#f1e9d2"
+    size: 1.4
+  - part: stripe
+    color: "#d9a441"
+  - part: flag
+    color: "#d33f2f"

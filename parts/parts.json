@@ -1,0 +1,92 @@
+{
+  "engineVersion": "0.2.0",
+  "budget": 100,
+  "tickRate": 20,
+  "chassis": {
+    "light": {
+      "cost": 20,
+      "health": 300,
+      "massKg": 60,
+      "radiusM": 0.55
+    },
+    "middle": {
+      "cost": 35,
+      "health": 450,
+      "massKg": 90,
+      "radiusM": 0.7
+    },
+    "heavy": {
+      "cost": 50,
+      "health": 630,
+      "massKg": 130,
+      "radiusM": 0.85
+    }
+  },
+  "drive": {
+    "wheels": {
+      "cost": 15,
+      "topSpeedMps": 5.5,
+      "accelMps2At90kg": 9,
+      "turnRateDegPerSec": 195,
+      "grip": 0.55
+    },
+    "tracks": {
+      "cost": 20,
+      "topSpeedMps": 4.2,
+      "accelMps2At90kg": 7,
+      "turnRateDegPerSec": 149,
+      "grip": 0.8
+    }
+  },
+  "weapon": {
+    "spinner": {
+      "cost": 30,
+      "damage": 21,
+      "reloadSeconds": 1.3,
+      "reachM": 0.45,
+      "arcDeg": 110,
+      "knockbackMps": 3.5
+    },
+    "hammer": {
+      "cost": 30,
+      "damage": 22,
+      "reloadSeconds": 1.5,
+      "reachM": 0.9,
+      "arcDeg": 50,
+      "knockbackMps": 0.8
+    },
+    "flipper": {
+      "cost": 25,
+      "damage": 7,
+      "reloadSeconds": 1.5,
+      "reachM": 0.55,
+      "arcDeg": 70,
+      "knockbackMps": 2.5
+    },
+    "ram": {
+      "cost": 15,
+      "damage": 0,
+      "reloadSeconds": 1.5,
+      "reachM": 0,
+      "arcDeg": 80,
+      "knockbackMps": 0
+    }
+  },
+  "cosmetics": {
+    "maxCount": 8,
+    "sizeRange": [
+      0.5,
+      1.5
+    ],
+    "parts": {
+      "spikes": "A row of spikes along the top",
+      "fin": "A tall shark fin on top",
+      "horns": "Two horns at the front",
+      "eyes": "A pair of cartoon eyes on the front",
+      "teeth": "A row of teeth along the front edge",
+      "antenna": "A whip antenna with a light on the back",
+      "flag": "A small flag on the back",
+      "stripe": "A racing stripe down the middle"
+    }
+  }
+}
