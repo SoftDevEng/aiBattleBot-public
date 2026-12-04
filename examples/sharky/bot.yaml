@@ -1,0 +1,15 @@
+# A quick spinner with a shark theme.
+name: Sharky
+chassis: middle
+drive: wheels
+weapon: spinner
+colors:
+  primary: "#3b6e8f"
+  secondary: "#e8edf2"
+cosmetics:
+  - part: fin
+    color: "#2c5470"
+    size: 1.3
+  - part: teeth
+  - part: eyes
+    color: "#111111"

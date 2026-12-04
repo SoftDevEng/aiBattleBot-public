@@ -1,0 +1,12 @@
+# Your bot's body. See docs/parts.md for every option and AGENTS.md for how to design one.
+name: Starter Bot TS
+chassis: middle      # light | middle | heavy
+drive: wheels        # wheels | tracks
+weapon: hammer       # spinner | hammer | flipper | ram
+colors:
+  primary: "#3a7be2"
+  secondary: "#2b2f38"
+cosmetics:
+  - part: eyes
+  - part: stripe
+    color: "#f2c14e"

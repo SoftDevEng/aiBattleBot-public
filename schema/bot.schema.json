@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neuraloctogon.com/schema/bot.schema.json",
+  "title": "Neural Octogon bot",
+  "description": "A bot's body. Parts must cost 100 points or less. Cosmetics change looks only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "chassis",
+    "drive",
+    "weapon",
+    "colors"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "chassis": {
+      "enum": [
+        "light",
+        "middle",
+        "heavy"
+      ],
+      "description": "light, middle or heavy. See parts/parts.json."
+    },
+    "drive": {
+      "enum": [
+        "wheels",
+        "tracks"
+      ]
+    },
+    "weapon": {
+      "enum": [
+        "spinner",
+        "hammer",
+        "flipper",
+        "ram"
+      ]
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary"
+      ],
+      "properties": {
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Hex color like \"#d33f2f\"."
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Hex color like \"#d33f2f\"."
+        }
+      }
+    },
+    "cosmetics": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part"
+        ],
+        "properties": {
+          "part": {
+            "enum": [
+              "spikes",
+              "fin",
+              "horns",
+              "eyes",
+              "teeth",
+              "antenna",
+              "flag",
+              "stripe"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Hex color like \"#d33f2f\"."
+          },
+          "size": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1.5,
+            "default": 1
+          }
+        }
+      }
+    }
+  }
+}
