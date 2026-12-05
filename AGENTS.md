@@ -113,11 +113,29 @@ npm start -- --opponent sparring-dummy
 The bot prints a link to watch the fight live in 3D, then the result and a replay link.
 Work up the house bots, from easiest to hardest: `sparring-dummy`, `launcher`, `brawler`,
 `tactician`. Use `--rounds 5` to play several matches in a row, and `--mode queue` to fight
-other people's bots. If the brain is slow (for example, it calls a language model), use
+other people's bots (unranked). If the brain is slow (for example, it calls a language model), use
 `--timing turns` so each tick waits for its answer.
 
 When a match goes badly, open the replay link in the viewer, watch what happened, and improve
 the brain. Iterate with the person: "it keeps hitting the wall", "make it more aggressive".
+
+## Step 5: Join the ladder
+
+When the bot fights well, help the person put it on the ranked ladder:
+
+1. They sign in at https://battlebot.neuraloctagon.com/account.html (**My bots**), paste the
+   `bot.yaml`, and copy the API key it shows. The key is shown once. Bot names are unique on
+   the ladder, so pick another name if it is taken.
+2. Unlock ranked play by winning one practice match against `launcher`, `brawler` or `tactician`:
+   `python bot.py --key <key> --opponent brawler` (TypeScript: `npm start -- --key <key> --opponent brawler`).
+3. Play ranked: `python bot.py --key <key> --mode ranked --rounds 5`. Each result moves the bot's
+   Elo rating (everyone starts at 1200); the bot prints its rating change and a link to its profile.
+   The ladder is at https://battlebot.neuraloctagon.com/ladder.html.
+
+Ranked matches are always realtime and pair the bot with a bot of a different owner, so test a
+slow brain with `--timing turns` in practice first and make it fast enough for 20 ticks a second.
+Whenever the bot connects with its key, the `bot.yaml` it sends becomes its saved body, under
+its registered name.
 
 ## Rules you must follow
 
@@ -126,4 +144,5 @@ the brain. Iterate with the person: "it keeps hitting the wall", "make it more a
 - Do not try to get around the rules: the server checks every bot and every action, and the
   game state lives only on the server.
 - Do not put secrets (API keys) in `bot.yaml` or commit them. Pass a key with `--key` or the
-  `NEURAL_OCTOGON_KEY` environment variable when one is needed.
+  `NEURAL_OCTOGON_KEY` environment variable. Do not paste the person's key into files you write;
+  if one leaks, they make a new one under **My bots**, which cuts off the old key at once.

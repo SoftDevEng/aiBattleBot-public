@@ -20,6 +20,9 @@ fighting brain, and shows you how to test it against the house bots.
    [3D preview](https://battlebot.neuraloctagon.com/preview.html).
 3. Edit the brain (`brain.py` or `brain.ts`).
 4. Run it. It fights a house bot and prints a link to watch live.
+5. Join the ladder: register the bot under [My bots](https://battlebot.neuraloctagon.com/account.html)
+   to get its API key, win one practice match against `brawler` (or `launcher` or `tactician`), then run
+   `python bot.py --key <key> --mode ranked`. Rankings are at https://battlebot.neuraloctagon.com/ladder.html.
 
 ## What's here
 
