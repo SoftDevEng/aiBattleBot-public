@@ -4,10 +4,13 @@
  *   npm install
  *   npm start                                     # practice against the Sparring Dummy
  *   npm start -- --opponent brawler --rounds 3    # three practice matches against Brawler
- *   npm start -- --mode queue                     # wait for another remote bot
+ *   npm start -- --mode queue                     # unranked match against another remote bot
+ *   npm start -- --key no_... --mode ranked       # a ladder match (register the bot on the site first)
  *   npm start -- --timing turns                   # practice where each tick waits for you
  *
  * Your bot's body is in bot.yaml; its fighting logic is in brain.ts.
+ * Get an API key from "My bots" on the site, and pass it with --key or the NEURAL_OCTOGON_KEY
+ * environment variable. Never put the key in bot.yaml or commit it.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +30,9 @@ const { values: args } = parseArgs({
     rounds: { type: 'string', default: '1' },
   },
 });
+
+/** Errors that mean "this play request cannot work", so there is no point waiting. */
+const STOP_ERRORS = new Set(['not_qualified', 'needs_key', 'bad_play', 'server_full', 'busy']);
 
 const spec = parse(readFileSync(args.bot!, 'utf8'));
 const play = { type: 'play', mode: args.mode, opponent: args.opponent, timing: args.timing };
@@ -52,6 +58,12 @@ ws.on('message', (raw) => {
     }
     case 'welcome':
       console.log(`Connected as ${msg.bot.name}.`);
+      if (msg.account) {
+        const a = msg.account;
+        const ready = a.ranked_ready ? 'ranked play unlocked' : 'beat brawler or harder in practice to unlock ranked';
+        console.log(`Registered bot of ${a.owner}: rating ${a.rating} after ${a.games} ranked games, ${ready}.`);
+        console.log(`Profile: ${a.profile_url}`);
+      }
       send(play);
       break;
     case 'queued':
@@ -67,6 +79,11 @@ ws.on('message', (raw) => {
         `${r.outcome.toUpperCase()} by ${r.reason} after ${(r.ticks / 20).toFixed(1)}s. ` +
           `Health: you ${r.health.you}, opponent ${r.health.opponent}. Replay: ${msg.replay_url}`,
       );
+      if (msg.rating) {
+        const { before, after } = msg.rating;
+        console.log(`Rating ${before} -> ${after} (${after - before >= 0 ? '+' : ''}${after - before}).`);
+      }
+      if (msg.ranked_ready) console.log('Ranked play unlocked! Run again with --mode ranked to join the ladder.');
       if (++played >= rounds) ws.close();
       else send(play);
       break;
@@ -74,6 +91,7 @@ ws.on('message', (raw) => {
     case 'error':
       console.error(`Server error (${msg.code}): ${msg.message}`);
       for (const d of msg.details ?? []) console.error(`  - ${d}`);
+      if (STOP_ERRORS.has(msg.code)) ws.close();
       break;
   }
 });

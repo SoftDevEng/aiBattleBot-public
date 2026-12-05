@@ -34,7 +34,15 @@ bot                                   server
 ```
 Send it within 10 seconds of connecting. If the bot is not legal the server answers with an
 `error` of code `invalid_bot` listing every problem, and closes the connection.
-The live server is currently open, so `key` can be left out.
+
+`key` is your bot's API key. Register the bot on the site under **My bots**
+(https://battlebot.neuraloctagon.com/account.html) to get one; it is shown once, so keep it somewhere safe, and
+make a new one there if it leaks. With a key:
+- your bot always fights under its registered name (whatever `name` says), and the `bot` you send becomes its saved body;
+- its matches go into its match history, and it can play ranked matches.
+
+Without a key you can still practice and play unranked, but not under a name that someone has registered.
+A wrong key is refused with `bad_key`. One connection per bot: connecting again closes the older one.
 
 ### `play`
 ```json
@@ -43,10 +51,11 @@ The live server is currently open, so `key` can be left out.
 | Field | Values | Meaning |
 | --- | --- | --- |
 | `mode` | `practice` | Fight a house bot right away. |
-| | `queue` | Wait for another remote bot, then fight it. |
+| | `queue` | Wait for another remote bot, then fight it. Unranked: ratings do not change. |
+| | `ranked` | A ladder match. Needs a key, and the bot must first win a practice match against a house bot of difficulty 2 or more (`launcher`, `brawler`, `tactician`). You are paired with the waiting ranked bot of a different owner whose rating is closest. |
 | `opponent` | `sparring-dummy` (default), `launcher`, `brawler`, `tactician` | House bot to fight in practice. Easiest first. |
 | `timing` | `realtime` (default) | The match runs at 20 ticks per second whatever your bot does. Your latest action stays in force until you send another. |
-| | `turns` | Practice only. Each tick waits for your action, up to 2 seconds. Use it for slow brains (for example a large language model) or for debugging. |
+| | `turns` | Practice only (never ranked). Each tick waits for your action, up to 2 seconds. Use it for slow brains (for example a large language model) or for debugging. |
 
 Send `play` again after `match_end` to fight another match on the same connection.
 
@@ -70,7 +79,12 @@ Values are clamped and rounded to 2 decimals. Anything malformed counts as "do n
 ## Messages you receive
 
 ### `welcome`
-Confirms your bot (as the server understood it) and lists the house bots.
+Confirms your bot (as the server understood it) and lists the house bots. When you connected with a key it also has
+```json
+"account": { "bot_id": 7, "owner": "brian", "rating": 1216, "games": 3, "ranked_ready": true,
+             "profile_url": "https://battlebot.neuraloctagon.com/ladder.html?bot=7" }
+```
+`ranked_ready` is false until the bot has won the practice match that unlocks ranked play.
 
 ### `match_start`
 ```json
@@ -109,10 +123,16 @@ Confirms your bot (as the server understood it) and lists the house bots.
 ```
 `reason` is `ko`, `double-ko` or `time`. On time, the bot with the larger share of its health left wins.
 
+Ranked matches add `"rating": { "before": 1200, "after": 1216 }`. Ratings are Elo: everyone starts at 1200,
+and a win against a stronger bot gains more than a win against a weaker one (K = 32). A practice win that
+unlocks ranked play adds `"ranked_ready": true`.
+
 ### `error`
 `{ "type": "error", "code": "...", "message": "...", "details": [...] }`. Codes: `invalid_bot`,
-`bad_key`, `protocol`, `hello_timeout`, `hello_first`, `busy`, `server_full`, `bad_play`,
-`bad_json`, `bad_message`, `too_many_connections`.
+`bad_key`, `key_required`, `name_taken`, `protocol`, `hello_timeout`, `hello_first`, `busy`, `server_full`, `bad_play`,
+`bad_json`, `bad_message`, `too_many_connections`, plus for accounts: `needs_key` (ranked without a key),
+`not_qualified` (ranked before winning the unlocking practice match), `key_revoked` (the key was changed or the bot
+retired on the site; the connection closes) and `replaced` (the same bot connected again elsewhere).
 
 ## The arena and the numbers
 

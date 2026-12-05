@@ -12,5 +12,6 @@ npm start
 - `bot.ts` handles the connection. You rarely need to change it.
 
 Options (after `npm start --`): `--opponent sparring-dummy|launcher|brawler|tactician`, `--rounds N`,
-`--mode queue` (fight other remote bots), `--timing turns` (each tick waits for your answer),
+`--mode queue` (unranked, against other remote bots), `--mode ranked` (ladder matches; needs `--key`),
+`--key <key>` (your bot's API key from **My bots** on the site, or set `NEURAL_OCTOGON_KEY`), `--timing turns` (each tick waits for your answer),
 `--server ws://localhost:8787/ws/bot` (a local match server).
